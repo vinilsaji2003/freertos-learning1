@@ -1,28 +1,40 @@
-#FreeRTOS Learning Project 
+# FreeRTOS Learning Project — UART Command Shell
 
-## Description:
-This project will be very basic, It is just to understand the core concepts of task
-creation, preemptive scheduling, semaphores, mutex etc.
+## Description
+A UART command shell built on ESP32 using FreeRTOS and ESP-IDF. Built to understand core FreeRTOS concepts — task creation, preemptive scheduling, queues, and ISR-safe operations.
 
-## Hardware:
-We will be using an esp32 development board 
+## Hardware
+- ESP32 development board
 
-## Software:
-We have decided not to use the IDE and instead go for the CLI using EIM
+## Software
+- ESP-IDF v6.0 (CLI, no IDE)
 
-## What we will be doing:
-A UART command shell
+## What we built
+A UART command shell that accepts commands over serial and responds in real time.
 
+### Commands
+- `help` — list available commands
+- `tasks` — display all running FreeRTOS tasks with state, priority, and stack watermark
+- `baud <rate>` — change UART baud rate at runtime
 
-## Commands:
-		```
-	Set up the environment:
-		get_idf
+## Key FreeRTOS concepts covered
+- Task creation with `xTaskCreate()`
+- Queue-based UART event handling via `uart_driver_install()`
+- Blocking with `portMAX_DELAY` and task state transitions
+- `vTaskList()` for runtime task inspection
+- ISR-safe queue operations (`xQueueSendFromISR`, `pxHigherPriorityTaskWoken`)
 
-	Build:
-		idf.py build
+## Environment setup
+```bash
+get_idf
+```
 
-	Flash and monitor:
-		idf.py -p /dev/ttyUSB0 flash monitor
+## Build
+```bash
+idf.py build
+```
 
-		```
+## Flash and monitor
+```bash
+idf.py -p /dev/ttyUSB0 flash monitor
+```
